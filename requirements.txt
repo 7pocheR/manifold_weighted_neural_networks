@@ -1,0 +1,13 @@
+# Reference environment: Python 3.11.
+# For CUDA, install matching PyTorch/torchvision wheels first (README).
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+matplotlib==3.9.2
+# Only OpenWebText preparation needs these two packages.
+datasets==2.21.0
+tiktoken==0.8.0
+# Compatible data-loading stack for NumPy 1.26 and datasets 2.21.
+pyarrow==17.0.0
+pandas==2.2.3
+huggingface-hub==0.24.7

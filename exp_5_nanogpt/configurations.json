@@ -1,0 +1,832 @@
+{
+  "paper_section": "C.5",
+  "common": {
+    "n_layer": 6,
+    "n_head": 2,
+    "d_model": 384,
+    "block_size": 512,
+    "vocab_size": 50304,
+    "n_atoms_per_ffn": 8,
+    "gate_init_s": 0.1,
+    "gate_init_t": 1.0,
+    "no_bias": false,
+    "no_inner_gate": false,
+    "no_outer_gate": false,
+    "max_iters": 20000,
+    "batch_size": 32,
+    "grad_accum_steps": 8,
+    "learning_rate": 0.0006,
+    "lr_q": null,
+    "min_lr": 6e-05,
+    "warmup_iters": 2000,
+    "lr_decay_iters": null,
+    "no_decay_lr": false,
+    "weight_decay": 0.1,
+    "wd_q": 0.0,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "dropout": 0.0,
+    "polar_every": 1,
+    "eval_interval": 500,
+    "eval_iters": 100,
+    "log_interval": 50,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "compile": false,
+    "no_compile": true,
+    "save_checkpoint": true
+  },
+  "runs": [
+    {
+      "id": "B0_kdense_seed42",
+      "table": 7,
+      "suite": "controls",
+      "condition": "B0",
+      "rank": null,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": null
+    },
+    {
+      "id": "B0_kdense_seed123",
+      "table": 7,
+      "suite": "controls",
+      "condition": "B0",
+      "rank": null,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k128_seed42",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G1q",
+      "rank": 128,
+      "seed": 42,
+      "qk_rank": 128,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k128_seed123",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G1q",
+      "rank": 128,
+      "seed": 123,
+      "qk_rank": 128,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k128_seed42",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G1u",
+      "rank": 128,
+      "seed": 42,
+      "qk_rank": 128,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k128_seed123",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G1u",
+      "rank": 128,
+      "seed": 123,
+      "qk_rank": 128,
+      "ffn_rank": null
+    },
+    {
+      "id": "G6A_k128_seed42",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G6A",
+      "rank": 128,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 128
+    },
+    {
+      "id": "G6A_k128_seed123",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G6A",
+      "rank": 128,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 128
+    },
+    {
+      "id": "G6Au_k128_seed42",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G6Au",
+      "rank": 128,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 128
+    },
+    {
+      "id": "G6Au_k128_seed123",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G6Au",
+      "rank": 128,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 128
+    },
+    {
+      "id": "G1lr_k128_seed42",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G1lr",
+      "rank": 128,
+      "seed": 42,
+      "qk_rank": 128,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k128_seed123",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G1lr",
+      "rank": 128,
+      "seed": 123,
+      "qk_rank": 128,
+      "ffn_rank": null
+    },
+    {
+      "id": "G6Alr_k128_seed42",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G6Alr",
+      "rank": 128,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 128
+    },
+    {
+      "id": "G6Alr_k128_seed123",
+      "table": 7,
+      "suite": "controls",
+      "condition": "G6Alr",
+      "rank": 128,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 128
+    },
+    {
+      "id": "G1u_k64_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 64,
+      "seed": 42,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k64_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 64,
+      "seed": 123,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k32_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 32,
+      "seed": 42,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k32_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 32,
+      "seed": 123,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k32_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 32,
+      "seed": 42,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k32_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 32,
+      "seed": 123,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k16_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 16,
+      "seed": 42,
+      "qk_rank": 16,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k16_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 16,
+      "seed": 123,
+      "qk_rank": 16,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k64_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 64,
+      "seed": 7,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k64_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 64,
+      "seed": 1234,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k32_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 32,
+      "seed": 7,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1u_k32_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1u",
+      "rank": 32,
+      "seed": 1234,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k32_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 32,
+      "seed": 7,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k32_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 32,
+      "seed": 1234,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k16_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 16,
+      "seed": 7,
+      "qk_rank": 16,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k16_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 16,
+      "seed": 1234,
+      "qk_rank": 16,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k64_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 64,
+      "seed": 42,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k64_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 64,
+      "seed": 123,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k64_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 64,
+      "seed": 7,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1lr_k64_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1lr",
+      "rank": 64,
+      "seed": 1234,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k64_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 64,
+      "seed": 42,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k64_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 64,
+      "seed": 123,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k64_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 64,
+      "seed": 7,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k64_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 64,
+      "seed": 1234,
+      "qk_rank": 64,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k32_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 32,
+      "seed": 42,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k32_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 32,
+      "seed": 123,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k32_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 32,
+      "seed": 7,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G1q_k32_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G1q",
+      "rank": 32,
+      "seed": 1234,
+      "qk_rank": 32,
+      "ffn_rank": null
+    },
+    {
+      "id": "G6A_k64_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 64,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6A_k64_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 64,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6A_k32_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 32,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6A_k32_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 32,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Au_k64_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 64,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Au_k64_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 64,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Au_k32_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 32,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Au_k32_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 32,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Alr_k64_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 64,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Alr_k64_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 64,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Alr_k32_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 32,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Alr_k32_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 32,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Alr_k16_seed42",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 16,
+      "seed": 42,
+      "qk_rank": null,
+      "ffn_rank": 16
+    },
+    {
+      "id": "G6Alr_k16_seed123",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 16,
+      "seed": 123,
+      "qk_rank": null,
+      "ffn_rank": 16
+    },
+    {
+      "id": "G6A_k64_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 64,
+      "seed": 7,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6A_k64_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 64,
+      "seed": 1234,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6A_k32_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 32,
+      "seed": 7,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6A_k32_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6A",
+      "rank": 32,
+      "seed": 1234,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Au_k64_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 64,
+      "seed": 7,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Au_k64_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 64,
+      "seed": 1234,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Au_k32_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 32,
+      "seed": 7,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Au_k32_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Au",
+      "rank": 32,
+      "seed": 1234,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Alr_k64_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 64,
+      "seed": 7,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Alr_k64_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 64,
+      "seed": 1234,
+      "qk_rank": null,
+      "ffn_rank": 64
+    },
+    {
+      "id": "G6Alr_k32_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 32,
+      "seed": 7,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Alr_k32_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 32,
+      "seed": 1234,
+      "qk_rank": null,
+      "ffn_rank": 32
+    },
+    {
+      "id": "G6Alr_k16_seed7",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 16,
+      "seed": 7,
+      "qk_rank": null,
+      "ffn_rank": 16
+    },
+    {
+      "id": "G6Alr_k16_seed1234",
+      "table": 8,
+      "suite": "low-rank",
+      "condition": "G6Alr",
+      "rank": 16,
+      "seed": 1234,
+      "qk_rank": null,
+      "ffn_rank": 16
+    }
+  ],
+  "paper_reference_values": {
+    "table7": {
+      "B0": [
+        3.6831,
+        0.0079
+      ],
+      "G1q": [
+        3.7098,
+        0.0024
+      ],
+      "G1u": [
+        3.6985,
+        0.0034
+      ],
+      "G1lr": [
+        3.6962,
+        0.0129
+      ],
+      "G6A": [
+        3.8377,
+        0.0249
+      ],
+      "G6Au": [
+        3.8162,
+        0.0155
+      ],
+      "G6Alr": [
+        3.7488,
+        0.0007
+      ]
+    },
+    "table8": {
+      "G1u_k64": [
+        3.6992,
+        0.0143
+      ],
+      "G1q_k64": [
+        3.7074,
+        0.0108
+      ],
+      "G1lr_k64": [
+        3.7053,
+        0.0142
+      ],
+      "G1u_k32": [
+        3.7143,
+        0.0052
+      ],
+      "G1q_k32": [
+        3.7276,
+        0.0032
+      ],
+      "G1lr_k32": [
+        3.7107,
+        0.0202
+      ],
+      "G1lr_k16": [
+        3.7251,
+        0.0081
+      ],
+      "G6A_k64": [
+        3.8396,
+        0.0072
+      ],
+      "G6Au_k64": [
+        3.8312,
+        0.0065
+      ],
+      "G6Alr_k64": [
+        3.7992,
+        0.0126
+      ],
+      "G6A_k32": [
+        3.8626,
+        0.0182
+      ],
+      "G6Au_k32": [
+        3.8605,
+        0.0106
+      ],
+      "G6Alr_k32": [
+        3.8325,
+        0.0115
+      ],
+      "G6Alr_k16": [
+        3.8775,
+        0.009
+      ]
+    }
+  }
+}
